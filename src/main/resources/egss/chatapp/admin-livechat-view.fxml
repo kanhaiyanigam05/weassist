@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" stylesheets="@livechat.css" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="egss.chatapp.controllers.AdminLivechatController">
+    <content>
+        <HBox styleClass="main-content">
+            <children>
+                <VBox prefWidth="250.0" styleClass="chat-sidebar">
+                    <children>
+                        <!-- Replace this placeholder with your actual chats ListView/content -->
+                        <VBox styleClass="title-wrapper">
+                            <HBox style="-fx-spacing: 10">
+                                 <ComboBox fx:id="startChatPrivateChat" maxWidth="1.7976931348623157E308" promptText="Start a new chat">
+                                    <styleClass>
+                                       <String fx:value="combo-box" />
+                                       <String fx:value="input" />
+                                    </styleClass>
+                                 </ComboBox>
+                                <Button fx:id="startChat" graphicTextGap="0.0" mnemonicParsing="false" styleClass="chat-btn">
+                                    <graphic>
+                                        <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../images/add.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                           <cursor>
+                              <Cursor fx:constant="HAND" />
+                           </cursor>
+                                </Button>
+                            </HBox>
+                            <Label styleClass="title" text="Support Chats" />
+                        </VBox>
+                        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                            <content>
+                                <VBox fx:id="chatListContainer" style="-fx-padding: 10;" styleClass="inner-wrapper">
+                                    <children>
+                                        <!-- chat rows will be added dynamically -->
+                                    </children>
+                                </VBox>
+                            </content>
+                        </ScrollPane>
+
+                    </children>
+                </VBox>
+
+                <VBox styleClass="chat-wrapper" HBox.hgrow="ALWAYS">
+                    <children>
+                        <!--<HBox alignment="CENTER_LEFT" styleClass="chat-header">
+                            <children>
+                                <Label styleClass="status" />
+                                <Label fx:id="chatTitle" styleClass="title" text="Support Agent - Sarah" />
+                                <Label styleClass="status-text" text="Online" />
+                            </children>
+                        </HBox>-->
+                        <ScrollPane fx:id="chatScroll" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                            <content>
+                                <VBox fx:id="chatBody" styleClass="chat-body" VBox.vgrow="ALWAYS" />
+                            </content>
+                        </ScrollPane>
+                        <HBox styleClass="chat-footer">
+                            <children>
+                                <TextField fx:id="message" promptText="Type your message ..." styleClass="input-field" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="sendBtn" graphicTextGap="0.0" mnemonicParsing="false" styleClass="send-btn">
+                                    <graphic>
+                                        <ImageView fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../../images/send.png" />
+                                            </image>
+                                        </ImageView>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </content>
+</ScrollPane>

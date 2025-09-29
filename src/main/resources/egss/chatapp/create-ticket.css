@@ -1,0 +1,157 @@
+.ticket-label {
+    -fx-background-color: #f4f4f4;
+    -fx-padding: 10;
+    -fx-background-radius: 5;
+}
+.header-wrapper {
+    -fx-background-color: #1f3a93;
+    -fx-padding: 20 20 10 20;
+    -fx-text-fill: #fff;
+}
+.header-title {
+    -fx-font-size: 24;
+    -fx-font-weight: bold;
+    -fx-text-fill: #fff;
+}
+.main-content {
+    -fx-padding: 20;
+    -fx-spacing: 20;
+}
+.ticket-form {
+    -fx-spacing: 24;
+    -fx-padding: 24;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-background-color: #fff;
+    -fx-border-color: #0000001a;
+}
+.ticket-form .form-group {
+    -fx-spacing: 8;
+}
+.ticket-form .form-group .input-label {
+    -fx-font-size: 12;
+    -fx-text-fill: #374151;
+}
+.ticket-form .form-group .input {
+    -fx-pref-height: 40;
+    -fx-padding: 8 12;
+    -fx-border-width: 1;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.ticket-form .form-group .input:focused {
+    -fx-border-color: #1f3989;
+    -fx-border-width: 1;
+}
+.ticket-form .form-group .input.textarea{
+    -fx-pref-height: 220;
+}
+.ticket-form .two-column {
+    -fx-spacing: 24;
+}
+.ticket-form .submit-btn {
+    -fx-padding: 12 24;
+    -fx-background-color: #1f3989;
+    -fx-text-fill: #fff;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 14;
+}
+
+/* Make TextArea look like an input field */
+.text-area.input {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+    -fx-padding: 6;
+    -fx-font-size: 14px;
+}
+
+/* Change focus style */
+.input:focused {
+    -fx-border-color: #4a90e2; /* Blue outline */
+    -fx-background-color: #ffffff;
+}
+
+/* Hide the inner scrollpane background */
+.text-area.input .content {
+    -fx-background-color: #ffffff;
+}
+/* ComboBox styled like an input */
+.combo-box.input {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+    -fx-padding: 6;
+    -fx-font-size: 14;
+    -fx-pref-height: 40; /* make it look like input field */
+}
+
+/* Focus effect */
+.combo-box.input:focused {
+    -fx-border-color: #4a90e2;
+    -fx-background-color: #ffffff;
+}
+
+/* Dropdown list cells */
+.combo-box.input .list-cell {
+    -fx-padding: 6;
+    -fx-background-color: white;
+    -fx-text-fill: #333333;
+    -fx-font-size: 14px;
+}
+
+/* Hover effect on dropdown items */
+.combo-box.input .list-cell:hover {
+    -fx-background-color: #f0f8ff;
+}
+/* ComboBox styled like input */
+.combo-box.input {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+    -fx-padding: 6;
+    -fx-font-size: 14px;
+    -fx-pref-height: 36; /* match TextField */
+}
+
+/* Focused border */
+.combo-box.input:focused {
+    -fx-border-color: #4a90e2;
+    -fx-background-color: #ffffff;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+    -fx-padding: 2;
+    -fx-pref-height: 102;
+    -fx-max-height: 500; /* keep list scrollable if too long */
+}
+
+/* Dropdown list items */
+.combo-box-popup .list-cell {
+    -fx-padding: 6;
+    -fx-background-color: white;
+    -fx-text-fill: #333;
+    -fx-font-size: 14px;
+}
+
+/* Hover effect */
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #f0f8ff;
+}
+
+/*
+
+*/

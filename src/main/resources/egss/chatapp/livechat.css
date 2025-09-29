@@ -1,0 +1,296 @@
+.ticket-label {
+    -fx-background-color: #f4f4f4;
+    -fx-padding: 10;
+    -fx-background-radius: 5;
+}
+.header-wrapper {
+    -fx-background-color: #1f3a93;
+    -fx-padding: 20 20 10 20;
+    -fx-text-fill: #fff;
+}
+.header-title {
+    -fx-font-size: 24;
+    -fx-font-weight: bold;
+    -fx-text-fill: #fff;
+}
+.main-content {
+    -fx-padding: 20;
+    -fx-spacing: 20;
+}
+
+.chat-sidebar {
+    -fx-background-color: #f4f4f4;
+    -fx-spacing: 10;
+}
+.chat-sidebar .title-wrapper {
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #1f3989;
+    -fx-spacing: 10;
+}
+.chat-sidebar .title {
+    -fx-font-size: 20;
+    -fx-font-weight: bold;
+    -fx-text-fill: #000;
+}
+.chat-sidebar .inner-wrapper {
+    -fx-spacing: 10;
+}
+
+.chat-wrapper {
+    -fx-background-color: #fff;
+}
+.chat-wrapper .chat-header {
+    -fx-padding: 16;
+    -fx-border-bottom-width: 1;
+    -fx-background-color: #1f3989;
+    -fx-spacing: 8;
+    -fx-text-fill: #fff;
+}
+.chat-wrapper .chat-header .status {
+    -fx-pref-width: 12;
+    -fx-pref-height: 12;
+    -fx-font-size: 8;
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+    -fx-background-color: #4ade80;
+}
+.chat-wrapper .chat-header .title {
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+    -fx-text-fill: #fff;
+}
+.chat-wrapper .chat-header .status-text {
+    -fx-font-size: 12;
+    -fx-text-fill: #dbeafe;
+}
+.chat-wrapper .chat-body {
+    -fx-padding: 16;
+    -fx-spacing: 16;
+}
+.message-card-wrapper .message-card {
+    -fx-max-width: 320;
+    -fx-background-color: #f0f7f5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 16 8;
+    -fx-border-width: 1;
+    -fx-border-color: #d1d5db;
+}
+.message-card-wrapper.current .message-card {
+    -fx-background-color: #1f3989;
+}
+.message-card-wrapper .message-card .message-text {
+    -fx-font-size: 14;
+    -fx-text-fill: #000;
+}
+.message-card-wrapper.current .message-card .message-text {
+    -fx-text-fill: #fff;
+}
+.message-card-wrapper .message-card .message-time {
+    -fx-font-size: 12;
+    -fx-text-fill: #6b7280;
+    -fx-margin-top: 4;
+}
+.message-card-wrapper.current .message-card .message-time {
+    -fx-text-fill: #fff;
+}
+
+.chat-wrapper .chat-footer {
+    -fx-padding: 16;
+    -fx-border-top-width: 1;
+    -fx-border-color: #ddd;
+    -fx-spacing: 8;
+}
+.chat-wrapper .chat-footer .input-field {
+    -fx-pref-height: 40;
+    -fx-padding: 8 12;
+    -fx-border-width: 1;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.chat-wrapper .chat-footer .input-field:focused {
+    -fx-border-color: #1f3989;
+    -fx-border-width: 1;
+}
+.chat-wrapper .chat-footer .send-btn {
+    -fx-pref-width: 40;
+    -fx-pref-height: 40;
+    -fx-background-color: #1f3989;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #fff;
+}
+
+.chat-wrapper.new {
+    -fx-background-color: #fff;
+}
+.chat-wrapper.new .chat-icon {
+    -fx-background-color: #1f3989;
+    -fx-background-radius: 50%;
+    -fx-fit-width: 50;
+    -fx-fit-height: 50;
+    -fx-text-fill: #fff;
+    -fx-font-size: 24;
+    -fx-alignment: center;
+    -fx-display: block;
+    -fx-text-alignment: center;
+}
+.chat-wrapper.new .chat-title {
+    -fx-font-size: 24;
+    -fx-font-weight: bold;
+    -fx-text-fill: #000;
+    -fx-padding: 0 20;
+}
+.chat-wrapper.new .p {
+    -fx-font-size: 14;
+    -fx-text-fill: #000;
+    -fx-padding: 0 0 5 0;
+}
+.chat-wrapper.new .start-btn, .chat-btn {
+    -fx-padding: 10 20 10 20;
+    -fx-background-color: #1f3989;
+    -fx-text-fill: #fff;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 14;
+}
+.chat-wrapper.new .start-btn:hover, .chat-btn:hover {
+    -fx-background-color: #0d1d4e;
+}
+
+.chat-row-active {
+    -fx-background-color: #d0e8ff; /* Light blue highlight */
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.bubble-username {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #666;
+}
+
+.bubble-left {
+    -fx-background-color: #fff;
+    -fx-background-radius: 12;
+    -fx-padding: 6 10;
+}
+
+.bubble-right {
+    -fx-background-color: #1F3989FF;
+    -fx-text-fill: white;
+    -fx-background-radius: 12;
+    -fx-padding: 6 10;
+}
+
+.bubble-time {
+    -fx-font-size: 10px;
+    -fx-text-fill: gray;
+}
+
+.chat-row {
+    -fx-background-color: white;
+    -fx-border-color: #eee;
+    -fx-border-width: 0 0 1 0;
+}
+
+.chat-row:hover {
+    -fx-background-color: #eaeaea;
+    -fx-cursor: hand;
+}
+
+.chat-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.chat-subtitle {
+    -fx-text-fill: #777;
+    -fx-font-size: 12px;
+}
+
+.chat-time {
+    -fx-font-size: 10px;
+    -fx-text-fill: #aaa;
+    -fx-alignment: center-right;
+}
+
+.chat-unread {
+    -fx-text-fill: #0078ff;
+    -fx-font-size: 12px;
+    -fx-alignment: center-right;
+}
+
+
+
+/* ComboBox styled like an input */
+.combo-box.input {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+    -fx-padding: 6;
+    -fx-font-size: 14;
+    -fx-pref-height: 40; /* make it look like input field */
+}
+
+/* Focus effect */
+.combo-box.input:focused {
+    -fx-border-color: #4a90e2;
+    -fx-background-color: #ffffff;
+}
+
+/* Dropdown list cells */
+.combo-box.input .list-cell {
+    -fx-padding: 6;
+    -fx-background-color: white;
+    -fx-text-fill: #333333;
+    -fx-font-size: 14px;
+}
+
+/* Hover effect on dropdown items */
+.combo-box.input .list-cell:hover {
+    -fx-background-color: #f0f8ff;
+}
+/* ComboBox styled like input */
+.combo-box.input {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+    -fx-padding: 6;
+    -fx-font-size: 14px;
+    -fx-pref-height: 36; /* match TextField */
+}
+
+/* Focused border */
+.combo-box.input:focused {
+    -fx-border-color: #4a90e2;
+    -fx-background-color: #ffffff;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1;
+    -fx-padding: 2;
+    -fx-pref-height: 202;
+}
+
+/* Dropdown list items */
+.combo-box-popup .list-cell {
+    -fx-padding: 6;
+    -fx-background-color: white;
+    -fx-text-fill: #333;
+    -fx-font-size: 14px;
+}
+
+/* Hover effect */
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #f0f8ff;
+}

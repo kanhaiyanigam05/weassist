@@ -1,0 +1,154 @@
+.main-content {
+    -fx-padding: 20;
+    -fx-spacing: 20;
+}
+
+.recent-activities {
+    -fx-border-color: #ddd;
+    -fx-border-width: 1;
+    -fx-background-color: #fff;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.activity-title {
+    -fx-padding: 24;
+    -fx-border-bottom-width: 1;
+    -fx-border-color: #ddd;
+}
+
+.tab-pane {
+    -fx-tab-min-height: 40;
+    -fx-tab-max-height: 40;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #f8f9fa;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 8 16;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #fff;
+    -fx-border-color: #1f3989;
+    -fx-border-width: 0 0 2 0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #6b7280;
+    -fx-font-weight: 500;
+    -fx-font-size: 14;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #1f3989;
+    -fx-font-weight: 600;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: #f3f4f6;
+}
+
+.tab-pane .tab:hover .tab-label {
+    -fx-text-fill: #374151;
+}
+
+.tab-content-area {
+    -fx-background-color: #fff;
+    -fx-padding: 0;
+}
+
+.ticket-item {
+    -fx-padding: 24;
+    -fx-border-bottom-width: 1;
+    -fx-border-color: #ddd;
+}
+
+.ticket-item .title,
+.activity-title .title {
+    -fx-font-weight: 600;
+}
+
+.activity-title .title {
+    -fx-font-weight: 700;
+    -fx-font-size: 18;
+    -fx-text-fill: #1f3989;
+}
+
+.ticket-item:hover {
+    -fx-background-color: #f9fafb;
+}
+
+.ticket-item .title {
+    -fx-font-size: 14;
+}
+.ticket-item .title.read {
+    -fx-text-fill: #30B08E;
+}
+.ticket-item .title.unread {
+    -fx-text-fill: #b03030;
+}
+
+.ticket-item.unread {
+    -fx-background-color: #f0f9ff;
+    -fx-border-left-width: 3;
+    -fx-border-left-color: #3b82f6;
+}
+
+.ticket-item.unread .title {
+    -fx-font-weight: 700;
+}
+
+.ticket-item.read {
+    -fx-opacity: 0.8;
+}
+
+.ticket-item .date {
+    -fx-font-size: 10;
+    -fx-text-fill: #6b7280;
+}
+
+.ticket-item .subject {
+    -fx-font-size: 14;
+    -fx-text-fill: #2e2e2e;
+    -fx-font-weight: 700;
+}
+
+.ticket-item .message {
+    -fx-font-size: 12;
+}
+
+.ticket-item .reply {
+    -fx-padding: 8 12;
+    -fx-background-color: #1f3989;
+    -fx-text-fill: #fff;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 10;
+}
+
+.ticket-item .reply:hover {
+    -fx-background-color: #0d1d4e;
+}
+
+.status-indicator {
+    -fx-background-radius: 50;
+    -fx-padding: 4 8;
+    -fx-font-size: 10;
+    -fx-font-weight: 600;
+}
+
+.status-unread {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1e40af;
+}
+
+.status-read {
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #6b7280;
+}

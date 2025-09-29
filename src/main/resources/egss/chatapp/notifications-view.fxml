@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@notifications.css" fx:controller="egss.chatapp.controllers.NotificationsController">
+    <top>
+        <ToolBar>
+            <Label text="All Notifications" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button fx:id="markAllReadBtn" text="Mark all as read"/>
+        </ToolBar>
+    </top>
+    <center>
+        <TabPane fx:id="tabs">
+            <tabs>
+                <Tab text="Unread">
+                    <content>
+                        <ListView fx:id="unreadList"/>
+                    </content>
+                </Tab>
+                <Tab text="Read">
+                    <content>
+                        <ListView fx:id="readList"/>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

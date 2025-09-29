@@ -1,0 +1,322 @@
+/* Root styling */
+.root {
+    -fx-background-color: #f5f6fa;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Toolbar styling */
+.tool-bar {
+    -fx-background-color: #1f3a93;
+    -fx-background-radius: 0;
+    -fx-padding: 10 15;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #3c5aa6;
+}
+
+.tool-bar .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+}
+
+.tool-bar .button {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-padding: 8 15;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 1);
+}
+
+.tool-bar .button:hover {
+    -fx-background-color: #6c84d1;
+}
+
+.tool-bar .button:pressed {
+    -fx-background-color: #4863b5;
+}
+
+/* TabPane styling */
+.tab-pane {
+    -fx-background-color: transparent;
+}
+
+.tab-pane .tab-header-area {
+    -fx-background-color: white;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #e1e5e9;
+    -fx-padding: 0 15;
+}
+
+.tab-pane .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane .headers-region {
+    -fx-background-color: transparent;
+}
+
+/* Tab styling */
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-width: 0 0 3 0;
+    -fx-border-color: transparent;
+    -fx-padding: 12 20 9 20;
+    -fx-font-size: 13px;
+    -fx-text-fill: #7f8c8d;
+    -fx-font-weight: 500;
+}
+
+.tab-pane .tab:selected {
+    -fx-text-fill: #4a69bd;
+    -fx-border-color: #4a69bd;
+    -fx-background-color: transparent;
+}
+
+.tab-pane .tab:hover:selected {
+    -fx-text-fill: #5a7bc8;
+    -fx-background-color: rgba(74, 105, 189, 0.05);
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: inherit;
+}
+.tab-pane .tab .tab-label:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Remove tab close buttons */
+.tab-pane .tab .tab-close-button {
+    -fx-shape: "";
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-min-width: 0;
+    -fx-min-height: 0;
+    -fx-max-width: 0;
+    -fx-max-height: 0;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.tab-pane .tab .tab-close-button .tab-close-button-path {
+    -fx-opacity: 0;
+}
+
+/* Tab content area */
+.tab-pane .tab-content-area {
+    -fx-background-color: white;
+    -fx-padding: 0;
+    -fx-border-width: 0;
+}
+
+/* ListView styling */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-width: 0;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.list-view:focused {
+    -fx-border-width: 0;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+}
+
+.list-view .viewport {
+    -fx-background-color: white;
+}
+
+.list-view .scroll-bar:vertical {
+    -fx-background-color: #f8f9fa;
+    -fx-pref-width: 8;
+}
+
+.list-view .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.list-view .scroll-bar:vertical .thumb {
+    -fx-background-color: #ddd;
+    -fx-background-radius: 4;
+}
+
+.list-view .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #bbb;
+}
+
+/* List cell styling */
+.list-cell {
+    -fx-background-color: white;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #f1f2f6;
+    -fx-padding: 5 20;
+    -fx-text-fill: #2c3e50;
+}
+
+.list-cell:hover {
+    -fx-background-color: #f8f9fa;
+}
+
+.list-cell:selected {
+    -fx-background-color: #e8f0fe;
+    -fx-text-fill: #2c3e50;
+}
+
+.list-cell:focused {
+    -fx-background-color: #e8f0fe;
+    -fx-border-color: transparent;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Empty list placeholder */
+.list-view:empty {
+    -fx-background-color: white;
+}
+
+/* Custom notification item styling (if you create custom cells) */
+.notification-item {
+    -fx-background-color: white;
+    -fx-padding: 15 20;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #f1f2f6;
+}
+
+.notification-item:hover {
+    -fx-background-color: #f8f9fa;
+}
+
+.notification-item .notification-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #2c3e50;
+}
+
+.notification-item .notification-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: #7f8c8d;
+    -fx-wrap-text: true;
+}
+
+.notification-item .notification-time {
+    -fx-font-size: 11px;
+    -fx-text-fill: #95a5a6;
+}
+
+/* Unread notification indicator */
+.notification-item.unread {
+    -fx-border-width: 0 0 1 4;
+    -fx-border-color: #f1f2f6 #f1f2f6 #f1f2f6 #4a69bd;
+}
+
+.notification-item.unread .notification-title {
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: bold;
+}
+
+/* Scrollbar styling for better integration */
+.scroll-pane .viewport {
+    -fx-background-color: white;
+}
+
+.scroll-pane {
+    -fx-background-color: white;
+    -fx-border-width: 0;
+}
+
+/* Context Menu styling */
+.context-menu {
+    -fx-background-color: white;
+    -fx-border-color: #e1e5e9;
+    -fx-border-width: 1;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);
+    -fx-padding: 4;
+}
+
+.context-menu .menu-item {
+    -fx-background-color: transparent;
+    -fx-padding: 8 15;
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 13px;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.context-menu .menu-item:hover {
+    -fx-background-color: #f8f9fa;
+}
+
+.context-menu .menu-item:focused {
+    -fx-background-color: #4a69bd;
+    -fx-text-fill: white;
+}
+
+.context-menu .separator .line {
+    -fx-border-color: #e1e5e9;
+    -fx-border-width: 0.5 0 0 0;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+/* Focus indicators */
+.tab-pane:focused .tab:selected {
+    -fx-background-color: transparent;
+}
+
+.list-view:focused .list-cell:selected {
+    -fx-background-color: #e8f0fe;
+    -fx-border-color: rgba(74, 105, 189, 0.3);
+}
+
+/* Remove tab focus border */
+.tab-pane .tab:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+}
+
+/* Notification cell container (read/unread states) */
+.notif-unread {
+    -fx-padding: 15 20;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #f1f2f6;
+    -fx-text-fill: #000; /* always black text */
+}
+
+.notif-read {
+    -fx-padding: 15 20;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #f1f2f6;
+    -fx-text-fill: #000; /* always black text */
+}
+
+
+/* Title, message, time labels */
+.notif-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #000; /* enforce black */
+}
+
+.notif-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: #000; /* enforce black */
+    -fx-wrap-text: true;
+}
+
+.notif-time {
+    -fx-font-size: 11px;
+    -fx-text-fill: #000; /* enforce black */
+}
+
+/* Unread indicator with left border */
+.notif-unread {
+    -fx-border-width: 0 0 1 4;
+    -fx-border-color: #f1f2f6 #f1f2f6 #f1f2f6 #4a69bd;
+}

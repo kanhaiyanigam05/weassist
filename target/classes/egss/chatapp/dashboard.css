@@ -1,0 +1,126 @@
+
+.main-content {
+    -fx-padding: 20;
+    -fx-spacing: 20;
+}
+.stats-wrapper {
+    -fx-spacing: 20;         /* space between cards */
+    -fx-padding: 10;         /* inner padding */
+}
+
+.stats-card {
+    -fx-text-fill: white;
+    -fx-padding: 15;
+    -fx-alignment: center;
+    -fx-background-radius: 8;
+}
+.stats-card-1 {
+    -fx-background-color: linear-gradient(to right, #1f3989, #2a4bb3);
+}
+.stats-card-2 {
+    -fx-background-color: linear-gradient(to right, #30B08E, #3ccaa7);
+}
+.stats-card-3 {
+    -fx-background-color: linear-gradient(to right, #E0AD4A, #e9c272);
+}
+.stats-card .title {
+    -fx-font-size: 14;
+    -fx-text-fill: #dbeafe;
+}
+.stats-card .value {
+    -fx-font-size: 30;
+    -fx-font-weight: 700;
+    -fx-text-fill: #fff;
+}
+.stats-card .icon {
+    -fx-pref-width: 24;
+    -fx-pref-height: 24;
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+}
+.stats-card-1 .icon {
+    -fx-background-color: #1e40af;
+}
+.stats-card-2 .icon {
+    -fx-background-color: #0f766e;
+}
+.stats-card-3 .icon {
+    -fx-background-color: #d97706;
+}
+
+.recent-activities {
+    -fx-border-color: #ddd;
+    -fx-border-width: 1;
+    -fx-background-color: #fff;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+.activity-title {
+    -fx-padding: 24;
+    -fx-border-bottom-width: 1;
+    -fx-border-color: #ddd;
+}
+.activity-item {
+    -fx-padding: 24;
+    -fx-border-bottom-width: 1;
+    -fx-border-color: #ddd;
+}
+.activity-item .title,
+.activity-title .title{
+    -fx-font-weight: 600;
+}
+.activity-title .title {
+    -fx-font-weight: 700;
+    -fx-font-size: 18;
+    -fx-text-fill: #1f3989;
+}
+.activity-item:hover {
+    -fx-background-color: #f9fafb;
+}
+.activity-item .first {
+    -fx-spacing: 12;
+}
+.activity-item .first .title {
+    -fx-font-size: 14;
+    -fx-text-fill: #30B08E;
+}
+.activity-item .first .sub-title {
+    -fx-text-fill: #111827;
+}
+.activity-item .second {
+    -fx-spacing: 16;
+}
+.activity-item .second .status {
+    -fx-font-size: 12;
+    -fx-padding: 4 8 4 8;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+.activity-item .second.success .status {
+    -fx-background-color: #30b08e26;
+    -fx-text-fill: #30B08E;
+}
+.activity-item .second.warning .status {
+    -fx-background-color: #e0ad4a26;
+    -fx-text-fill: #E0AD4A;
+}
+.activity-item .second.info .status {
+    -fx-background-color: #1f398926;
+    -fx-text-fill: #1f3989;
+}
+.activity-item .second .priority {
+    -fx-font-size: 14;
+}
+.activity-item .second.success .priority {
+    -fx-text-fill: #30B08E;
+}
+.activity-item .second.warning .priority {
+    -fx-text-fill: #E0AD4A;
+}
+.activity-item .second.info .priority {
+    -fx-text-fill: #1f3989;
+}
+.activity-item .second .date {
+    -fx-font-size: 12;
+    -fx-text-fill: #6b7280;
+}

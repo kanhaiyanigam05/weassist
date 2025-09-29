@@ -1,0 +1,223 @@
+The below is the process of linking KCB on https://globalgoodcorp.org/payment-gateways/nairobi-treaty-readiness-project-kenya/#donation-section , kindly hyperlink  to the correct account on the KCB platform as explained in the information below
+
+---------- Forwarded message ---------
+From: Evelyn Neshuns <evelyn.neshuns@gmail.com>
+Date: Mon, Sep 22, 2025 at 11:23 AM
+Subject: KCB Payment Gateway Integration called Buni
+To: JOSEPH ESHUN <neshunscorporation@gmail.com>
+
+
+Dear Mr, Eshun,
+
+
+The Above email forwarded on this link does contain the account name, I will share the password to the account as well. 
+
+Detailed Integration Instructions for KCB BUNI API: M-Pesa STK Push
+Dear Web Developers,
+This guide provides a step-by-step walkthrough for integrating KCB's BUNI API to enable M-Pesa STK Push (Lipa na M-Pesa Online) on www.globalgoodcorp.org/projects/nairobi-treaty-readiness-project/. This allows Kenyan donors to pay via a “Donate Now” button, with funds depositing to the KCB account (Paybill: 522522, Account Number: 1344444628).
+The integration covers:
+Authentication: Obtain an access token using Consumer Key and Secret.
+STK Push Initiation: Prompt the user’s phone for PIN entry.
+Callback Handling: Process confirmations via webhook for logging/receipts.
+Error Handling: Address common issues.
+Use Node.js/Express for the backend, with axios for API calls. Test in sandbox first.
+1. Prerequisites and Setup
+Endpoints:
+Sandbox: https://sandbox.buni.kcbgroup.com (for testing).
+Production: https://api.buni.kcbgroup.com (after approval).
+Authentication: POST /token
+STK Push: POST /mm/api/request
+Callback URL: POST to your server (e.g., /callback/mpesa) – must be public and HTTPS.
+Dependencies (Node.js):
+Install: npm install axios dotenv cors uuid express-rate-limit helmet
+Environment (.env):
+BUNI_CONSUMER_KEY=your_consumer_key
+BUNI_CONSUMER_SECRET=your_consumer_secret
+BUNI_ENV=sandbox  # or production
+Compliance Notes:
+AML/KYC: Use unique references (e.g., “DON-[UUID]”) in billRefNumber if custom tracking is needed, but default to 1344444628 for simplicity.
+Limits: Amounts 1-500,000 KES; validate server-side.
+Security: HTTPS only; rate-limit endpoints.
+Frontend Note: Display “Funds go to KCB Account: Evelynne Wanjiru, Account Number: 1344444628” in the M-Pesa instructions to match bank transfer details and build trust, even though the API only uses the account number.
+2. Authentication: Generate Access Token
+All API calls require a Bearer token (valid ~1 hour).
+Steps:
+Base64-encode CONSUMER_KEY:CONSUMER_SECRET.
+POST to /token with grant_type=client_credentials.
+Code Snippet (Node.js/Express – Add to server.js)
+const axios = require('axios');
+const base64 = require('base-64'); // npm install base-64
+
+async function getBuniAccessToken() {
+  const consumerKey = process.env.BUNI_CONSUMER_KEY;
+  const consumerSecret = process.env.BUNI_CONSUMER_SECRET;
+  const env = process.env.BUNI_ENV || 'sandbox';
+  const baseUrl = env === 'production' ? 'https://api.buni.kcbgroup.com' : 'https://sandbox.buni.kcbgroup.com';
+ 
+  const authString = base64.encode(`${consumerKey}:${consumerSecret}`);
+ 
+  try {
+    const response = await axios.post(`${baseUrl}/token`, 'grant_type=client_credentials', {
+      headers: {
+        'Authorization': `Basic ${authString}`,
+        'Content-Type': 'application/x-www-form-urlencoded'
+      }
+    });
+    return response.data.access_token;
+  } catch (error) {
+    throw new Error(`Authentication failed: ${error.response?.data?.error_description || error.message}`);
+  }
+}
+Response (Success): { "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...", "token_type": "Bearer", "expires_in": 3600 }
+Errors: 401 (invalid credentials); retry if token expires.
+3. Initiate STK Push: CustomerPayBillOnline
+On “Proceed” button click in the donation modal, POST to /mm/api/request to prompt the user’s phone for PIN entry.
+Request Format:
+Method: POST
+Headers: Authorization: Bearer [access_token], Content-Type: application/json
+Body (JSON):
+{
+  "shortCode": "522522",
+  "commandID": "CustomerPayBillOnline",
+  "amount": "1000",  // From form (string)
+  "msisdn": "254712345678",  // User’s phone (254 format)
+  "billRefNumber": "1344444628",  // KCB account number
+  "callbackURL": "https://globalgoodcorp.org/callback/mpesa"
+}
+Code Snippet (Node.js/Express – Add to server.js)
+app.post('/initiate-mpesa', async (req, res) => {
+  const { amount, phone } = req.body;  // From frontend form
+
+  // Validation
+  if (!amount || amount < 1 || !Number.isInteger(Number(amount)) || amount > 500000) {
+    return res.status(400).json({ error: 'Invalid amount. Must be 1-500000 KES.' });
+  }
+  if (!phone || !phone.startsWith('254') || phone.length !== 12) {
+    return res.status(400).json({ error: 'Invalid phone. Format: 2547XXXXXXXX.' });
+  }
+
+  const env = process.env.BUNI_ENV || 'sandbox';
+  const baseUrl = env === 'production' ? 'https://api.buni.kcbgroup.com' : 'https://sandbox.buni.kcbgroup.com';
+
+  try {
+    const accessToken = await getBuniAccessToken();
+
+    const response = await axios.post(`${baseUrl}/mm/api/request`, {
+      shortCode: '522522',
+      commandID: 'CustomerPayBillOnline',
+      amount: amount.toString(),
+      msisdn: phone,
+      billRefNumber: '1344444628',  // No account name needed
+      callbackURL: 'https://globalgoodcorp.org/callback/mpesa'
+    }, {
+      headers: {
+        'Authorization': `Bearer ${accessToken}`,
+        'Content-Type': 'application/json'
+      }
+    });
+
+    res.json({
+      message: 'STK Push initiated. Check your phone for PIN prompt.',
+      checkoutRequestID: response.data.CheckoutRequestID
+    });
+  } catch (error) {
+    console.error('STK Push error:', error.response?.data);
+    res.status(500).json({
+      error: 'Failed to initiate payment.',
+      details: error.response?.data?.error_description || error.message
+    });
+  }
+});
+Frontend Integration: In the React modal (from index.html), POST to /initiate-mpesa with { amount, phone } when M-Pesa is selected. Show a spinner and success alert (“Check your phone”).
+Response (Success): { "CheckoutRequestID": "ws_CO_123456789", "ResponseDescription": "Success", "CustomerMessage": "Request accepted" }
+User Experience: Handle errors (e.g., “Invalid phone—use 2547XXXXXXXX”) gracefully.
+4. Callback Handling: Process Confirmations
+BUNI POSTs transaction results to your callbackURL. Handle to log transactions and send receipts.
+Request Format (POST Body – JSON):
+Success: { "Body": { "stkCallback": { "CheckoutRequestID": "...", "ResultCode": 0, "ResultDesc": "The service request is processed successfully.", "CallbackMetadata": { "Item": [{ "Name": "Amount", "Value": "1000" }, { "Name": "MpesaReceiptNumber", "Value": "ABC123" }, { "Name": "TransactionDate", "Value": "20250922" }] } } } }
+Failure: { "Body": { "stkCallback": { "ResultCode": 1, "ResultDesc": "Request cancelled by user" } } }
+Code Snippet (Node.js/Express – Add to server.js)
+app.post('/callback/mpesa', (req, res) => {
+  const callbackData = req.body.Body?.stkCallback || req.body;
+  const { ResultCode, CheckoutRequestID, CallbackMetadata } = callbackData;
+
+  if (ResultCode === 0) {
+    const items = CallbackMetadata?.Item || [];
+    const amount = items.find(item => item.Name === 'Amount')?.Value;
+    const receipt = items.find(item => item.Name === 'MpesaReceiptNumber')?.Value;
+    const date = items.find(item => item.Name === 'TransactionDate')?.Value;
+
+    // Log to database (e.g., MongoDB)
+    console.log(`Success: ${CheckoutRequestID}, Amount: ${amount}, Receipt: ${receipt}`);
+
+    // Send email receipt (nodemailer example)
+    /*
+    const nodemailer = require('nodemailer');
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+    });
+    transporter.sendMail({
+      from: 'donations@globalgoodcorp.org',
+      to: donorEmail,  // Store email in DB or session
+      subject: 'Thank You for Your Donation',
+      text: `Received KES ${amount} via M-Pesa (Receipt: ${receipt}).`
+    });
+    */
+  } else {
+    console.error(`Payment Failed: ${CheckoutRequestID}, Reason: ${callbackData.ResultDesc}`);
+  }
+
+  res.status(200).json({ ResultCode: 0, ResultDesc: 'Callback received successfully' });
+});
+Tips:
+Ensure /callback/mpesa is public (use ngrok for testing).
+Validate HMAC signature if provided by BUNI.
+Use CheckoutRequestID for idempotency.
+Add MongoDB for logging (schema: { checkoutRequestID, amount, receipt, status, date }).
+5. Error Handling and Common Codes
+API Errors:
+400: Invalid payload (e.g., amount not string).
+401: Invalid/expired token—regenerate.
+403: Invalid shortCode/credentials.
+STK Errors (Callback):
+0: Success.
+1: User cancelled.
+1032: Timeout (no PIN).
+17: Insufficient funds.
+Troubleshooting:
+Check BUNI dashboard for logs.
+Use test MSISDNs (e.g., 254708374149) from BUNI docs.
+Contact buni@kcbgroup.com with request ID.
+6. Go-Live Steps
+Test 10+ transactions in sandbox.
+Switch to production URLs.
+Update callbackURL in BUNI dashboard.
+Monitor live transactions; report issues to KCB.
+Retain logs for 7 years (AML compliance).
+Frontend Update (M-Pesa Section)
+In the donation page (index.html), update the M-Pesa section
+<div class="mb-8">
+  <h4 class="text-xl font-semibold text-blue-800 mb-2 flex items-center">
+    <img src="/assets/mpesa-logo.png" alt="M-Pesa Logo" class="h-8 mr-2" aria-label="M-Pesa Payment Option" />
+    M-Pesa: Lightning-Fast for Kenyan Donors
+  </h4>
+  <p class="text-gray-600 mb-4">Ideal for quick, mobile-based giving in Kenya. Funds go to KCB Account: Evelynne Wanjiru, Account Number: 1344444628.</p>
+  <ol class="list-decimal pl-6 text-gray-600 space-y-2">
+    <li>Open your M-Pesa app or dial *150#.</li>
+    <li>Navigate to "Lipa na M-Pesa" > "Pay Bill".</li>
+    <li>Business Number: <strong>522522</strong>.</li>
+    <li>Account Number: <strong>1344444628</strong>.</li>
+    <li>Enter your amount and PIN.</li>
+    <li>Confirm the transaction.</li>
+    <li>Forward your confirmation SMS or ID to <a href="mailto:donations@globalgoodcorp.org" class="text-blue-600 hover:underline">donations@globalgoodcorp.org</a> for a thank-you note and project update.</li>
+  </ol>
+  <p class="text-gray-600 mt-4">Arrives in seconds—perfect for on-the-go support.</p>
+  <img src="/assets/safaricom-security.png" alt="Safaricom Security Badge" class="h-6 mt-2" aria-label="Safaricom Security Assurance" />
+</div>
+
+This ensures seamless M-Pesa integration via BUNI.
+
+====================================================
+If clicking the button doesn't seem to work, you can copy and paste the following link into your browser.
+https://accounts.buni.kcbgroup.com/accountrecoveryendpoint/confirmregistration.do?confirmation=33cd53bc-3f7a-4f09-8d9c-ab6542af338f&userstoredomain=PRIMARY&username=NaturalMoneyAdvocates&tenantdomain=carbon.super&callback=https%3A%2F%2Fsandbox.buni.kcbgroup.com%2F
