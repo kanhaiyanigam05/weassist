@@ -166,7 +166,8 @@ A web-based version of WeAssist is available built with **Laravel**, providing t
 - Testing: PHPUnit, Pest
 ```
 
-Laravel Installation``` bash
+Laravel Installation
+``` bash
 # Clone the web version repository
 git clone https://github.com/yourusername/weassist-laravel.git
 cd weassist-laravel
@@ -189,7 +190,8 @@ npm run build
 php artisan serve
 ```
 
-API Endpoints (Laravel Version)``` 
+API Endpoints (Laravel Version)
+``` 
 POST   /api/auth/login              # User authentication
 POST   /api/auth/register           # User registration
 GET    /api/users                   # List users
@@ -202,22 +204,22 @@ GET    /api/appointments            # List appointments
 GET    /api/notifications           # Get notifications
 ```
 
-🤝 Contributing
+## 🤝 Contributing
 Contributions are welcome! Please follow these steps:
-Fork the repository
-Create a feature branch (git checkout -b feature/AmazingFeature)
-Commit your changes (git commit -m 'Add some AmazingFeature')
-Push to the branch (git push origin feature/AmazingFeature)
-Open a Pull Request
-Code Style Guidelines
-Follow Java coding conventions
-Write meaningful commit messages
-Add JavaDoc comments for public methods
-Include unit tests for new features
-Maintain code coverage above 80%
-📝 License
+- Fork the repository
+- Create a feature branch (git checkout -b feature/AmazingFeature)
+- Commit your changes (git commit -m 'Add some AmazingFeature')
+- Push to the branch (git push origin feature/AmazingFeature)
+- Open a Pull Request
+- Code Style Guidelines
+- Follow Java coding conventions
+- Write meaningful commit messages
+- Add JavaDoc comments for public methods
+- Include unit tests for new features
+- Maintain code coverage above 80%
+## 📝 License
 This project is licensed under the MIT License - see the LICENSE file for details.
-👨‍💻 Development
+## 👨‍💻 Development
 Building from Source
 ``` bash
 # Clean and compile
@@ -258,30 +260,32 @@ Issue: Application won't start
 ``` bash
 Solution: Check Java version (must be 21+) with: java -version
 ```
-```
-📞 Support
+
+## 📞 Support
 For support, please:
-Open an issue on GitHub
-Contact the development team at support@weassist.com
-Check the Wiki for documentation
-🗺️ Roadmap
-Mobile application (Android/iOS)
-Multi-language support
-Dark mode theme
-Plugin system for extensions
-Advanced analytics dashboard
-Integration with more third-party services
-Voice and video call support
-End-to-end encryption for messages
-📊 Project Status
-Current Version: 1.0.0
-Status: Active Development
-Last Updated: December 2025
-🙏 Acknowledgments
-JavaFX community for excellent UI framework
-Google OAuth for secure authentication
-All contributors who have helped shape WeAssist
+- Open an issue on GitHub
+- Contact the development team at support@weassist.com
+- Check the Wiki for documentation
+
+## 🗺️ Roadmap
+- Mobile application (Android/iOS)
+- Multi-language support
+- Dark mode theme
+- Plugin system for extensions
+- Advanced analytics dashboard
+- Integration with more third-party services
+- Voice and video call support
+- End-to-end encryption for messages
+## 📊 Project Status
+- Current Version: 1.0.0
+- Status: Active Development
+- Last Updated: December 2025
+
+## 🙏 Acknowledgments
+- JavaFX community for excellent UI framework
+- Google OAuth for secure authentication
+- All contributors who have helped shape WeAssist
  
-Made with ❤️ by the WeAssist Team
+Made with ❤️ by the WeAssist Team  
 Website • Documentation • Blog
-``` 
+
